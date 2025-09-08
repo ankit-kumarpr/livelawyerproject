@@ -2,7 +2,7 @@
 
 import { io } from "socket.io-client";
 
-const SERVER_URL = "http://localhost:4000";
+const SERVER_URL = "https://api.lawyers10on10.com";
 
 let socket = null;
 

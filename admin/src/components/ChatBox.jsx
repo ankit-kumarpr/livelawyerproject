@@ -216,7 +216,7 @@ const ChatBox = ({
     const fetchChatHistory = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:4000/lawapi/common/gethistory/${bookingId}`,
+          `https://api.lawyers10on10.com/lawapi/common/gethistory/${bookingId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (!res.data.error && Array.isArray(res.data.data)) {
@@ -295,7 +295,7 @@ const ChatBox = ({
           "user"
         ).toString();
         const resp = await axios.post(
-          "http://localhost:4000/lawapi/common/agora-chat/token",
+          "https://api.lawyers10on10.com/lawapi/common/agora-chat/token",
           { username },
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -405,7 +405,7 @@ const ChatBox = ({
     // Persist the message to the database in the background (non-blocking)
     axios
       .post(
-        "http://localhost:4000/lawapi/common/sendmessage",
+        "https://api.lawyers10on10.com/lawapi/common/sendmessage",
         { bookingId, content: msgData.content, files: [] },
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -462,7 +462,7 @@ const ChatBox = ({
 
       try {
         await axios.post(
-          "http://localhost:4000/lawapi/common/sendmessage",
+          "https://api.lawyers10on10.com/lawapi/common/sendmessage",
           {
             bookingId,
             content: `File: ${file.name}`,

@@ -73,13 +73,13 @@ const Livechat = () => {
             if (remoteVideoContainer) {
               // Clear any existing content first
               remoteVideoContainer.innerHTML = "";
-              
+
               // Ensure container can anchor absolutely positioned children
               remoteVideoContainer.style.position = "relative";
               remoteVideoContainer.style.width = "100%";
               remoteVideoContainer.style.height = "100%";
               remoteVideoContainer.style.backgroundColor = "#000";
-              
+
               // Create a stable container for the remote user
               const containerId = `lawyer-remote-video-${String(user.uid)}`;
               const videoElement = document.createElement("div");
@@ -128,7 +128,7 @@ const Livechat = () => {
         }
 
         setRemoteUsers((prev) => ({ ...prev, [String(user.uid)]: user }));
-        
+
         // Ensure our video is properly published when user publishes their media
         if (currentCall?.mode === "video" && localTracks.length > 0) {
           const videoTrack = localTracks.find(
@@ -136,7 +136,9 @@ const Livechat = () => {
           );
           if (videoTrack && !videoTrack.enabled) {
             videoTrack.setEnabled(true);
-            console.log("✅ Lawyer video track re-enabled when user published media");
+            console.log(
+              "✅ Lawyer video track re-enabled when user published media"
+            );
           }
         }
       } catch (error) {
@@ -163,7 +165,7 @@ const Livechat = () => {
       console.log("User joined:", user.uid);
       setRemoteUsers((prev) => ({ ...prev, [String(user.uid)]: user }));
       setCallStatus("Connected");
-      
+
       // Ensure our video is properly published when user joins
       if (currentCall?.mode === "video" && localTracks.length > 0) {
         const videoTrack = localTracks.find(
@@ -212,7 +214,8 @@ const Livechat = () => {
       if (videoTrack) {
         // Wait for DOM to be ready and then play local video
         const timer = setTimeout(() => {
-          const localVideoElement = document.getElementById("lawyer-local-video");
+          const localVideoElement =
+            document.getElementById("lawyer-local-video");
           if (localVideoElement) {
             try {
               localVideoElement.innerHTML = "";
@@ -222,7 +225,9 @@ const Livechat = () => {
               console.error("❌ Error playing lawyer local video:", error);
             }
           } else {
-            console.error("❌ Lawyer local video element not found in useEffect");
+            console.error(
+              "❌ Lawyer local video element not found in useEffect"
+            );
           }
         }, 1500);
 
@@ -483,7 +488,8 @@ const Livechat = () => {
 
         // Play local video - Wait for DOM to be ready
         setTimeout(() => {
-          const localVideoElement = document.getElementById("lawyer-local-video");
+          const localVideoElement =
+            document.getElementById("lawyer-local-video");
           if (localVideoElement) {
             try {
               localVideoElement.innerHTML = "";
@@ -498,7 +504,10 @@ const Livechat = () => {
                   localVideoTrack.play(localVideoElement);
                   console.log("✅ Lawyer local video retry successful");
                 } catch (retryError) {
-                  console.error("❌ Lawyer local video retry failed:", retryError);
+                  console.error(
+                    "❌ Lawyer local video retry failed:",
+                    retryError
+                  );
                 }
               }, 1000);
             }
@@ -580,27 +589,36 @@ const Livechat = () => {
         const newState = !videoTrack.enabled;
         videoTrack.setEnabled(newState);
         console.log(`📹 Lawyer video ${newState ? "enabled" : "disabled"}`);
-        
+
         // If enabling video, ensure it's properly published and displayed
         if (newState && agoraClient) {
-          agoraClient.publish([videoTrack]).then(() => {
-            console.log("✅ Lawyer video track republished");
-            // Also ensure local video is displayed
-            setTimeout(() => {
-              const localVideoElement = document.getElementById("lawyer-local-video");
-              if (localVideoElement) {
-                try {
-                  localVideoElement.innerHTML = "";
-                  videoTrack.play(localVideoElement);
-                  console.log("✅ Lawyer local video re-displayed after toggle");
-                } catch (error) {
-                  console.error("❌ Error re-displaying lawyer local video:", error);
+          agoraClient
+            .publish([videoTrack])
+            .then(() => {
+              console.log("✅ Lawyer video track republished");
+              // Also ensure local video is displayed
+              setTimeout(() => {
+                const localVideoElement =
+                  document.getElementById("lawyer-local-video");
+                if (localVideoElement) {
+                  try {
+                    localVideoElement.innerHTML = "";
+                    videoTrack.play(localVideoElement);
+                    console.log(
+                      "✅ Lawyer local video re-displayed after toggle"
+                    );
+                  } catch (error) {
+                    console.error(
+                      "❌ Error re-displaying lawyer local video:",
+                      error
+                    );
+                  }
                 }
-              }
-            }, 100);
-          }).catch((error) => {
-            console.error("❌ Failed to republish lawyer video:", error);
-          });
+              }, 100);
+            })
+            .catch((error) => {
+              console.error("❌ Failed to republish lawyer video:", error);
+            });
         }
       }
     }
@@ -639,7 +657,7 @@ const Livechat = () => {
       // Update booking status first
       const token = sessionStorage.getItem("token");
       const res = await fetch(
-        `http://localhost:4000/lawapi/common/bookings/${call.bookingId}`,
+        `https://api.lawyers10on10.com/lawapi/common/bookings/${call.bookingId}`,
         {
           method: "PUT",
           headers: {
@@ -1028,7 +1046,7 @@ const Livechat = () => {
       if (remoteVideoContainer) {
         // Clear existing content first
         remoteVideoContainer.innerHTML = "";
-        
+
         // Ensure container has proper positioning
         if (remoteVideoContainer.style.position !== "relative") {
           remoteVideoContainer.style.position = "relative";

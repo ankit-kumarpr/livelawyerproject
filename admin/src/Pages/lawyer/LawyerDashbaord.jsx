@@ -45,7 +45,7 @@ const useLawyerData = () => {
         if (!token) throw new Error("No authentication token found");
 
         const profileRes = await axios.get(
-          "http://localhost:4000/lawapi/auth/profile",
+          "https://api.lawyers10on10.com/lawapi/auth/profile",
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -200,24 +200,22 @@ const LawyerDashboard = () => {
     window.location.href = "/login";
   };
 
-  useEffect(()=>{
-readtdata();
-  },[])
-const readtdata=async()=>{
-    try{
-                const url=`https://reacttask-3r64.onrender.com/api/tasks/view`;
-                
-                const response =await axios.get(url);
-                console.log("response of get api",response);
-                   const main =response.data[response.data.length - 1];
-                // const mmaindata=response.data.length-1
-                console.log("main daata",main);
-    }
-    catch(error){
-        console.log(error);
-    }
-}
+  useEffect(() => {
+    readtdata();
+  }, []);
+  const readtdata = async () => {
+    try {
+      const url = `https://reacttask-3r64.onrender.com/api/tasks/view`;
 
+      const response = await axios.get(url);
+      console.log("response of get api", response);
+      const main = response.data[response.data.length - 1];
+      // const mmaindata=response.data.length-1
+      console.log("main daata", main);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const waitForSocketConnection = () => {
     return new Promise((resolve) => {
@@ -237,7 +235,7 @@ const readtdata=async()=>{
 
     try {
       const res = await fetch(
-        `http://localhost:4000/lawapi/common/bookings/${bookingId}`,
+        `https://api.lawyers10on10.com/lawapi/common/bookings/${bookingId}`,
         {
           method: "PUT",
           headers: {

@@ -104,7 +104,7 @@ const LawyerProfileModal = ({ show, handleClose, lawyer }) => {
   };
 
   const lawyerImageUrl = lawyer?.lawyerImage
-    ? `http://localhost:4000${lawyer.lawyerImage}`
+    ? `https://api.lawyers10on10.com${lawyer.lawyerImage}`
     : null;
 
   return (

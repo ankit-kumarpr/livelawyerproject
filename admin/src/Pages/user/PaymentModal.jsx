@@ -129,13 +129,13 @@ const PaymentModal = ({
             if (remoteVideoContainerRef.current) {
               // Clear any existing content first
               remoteVideoContainerRef.current.innerHTML = "";
-              
+
               // Ensure container has proper positioning
               remoteVideoContainerRef.current.style.position = "relative";
               remoteVideoContainerRef.current.style.width = "100%";
               remoteVideoContainerRef.current.style.height = "100%";
               remoteVideoContainerRef.current.style.backgroundColor = "#000";
-              
+
               // Create a stable container for the remote user
               const containerId = `remote-video-${String(user.uid)}`;
               const videoElement = document.createElement("div");
@@ -152,7 +152,10 @@ const PaymentModal = ({
               // Play the remote video into the container
               try {
                 user.videoTrack.play(containerId);
-                console.log("✅ Remote video track playing for user:", user.uid);
+                console.log(
+                  "✅ Remote video track playing for user:",
+                  user.uid
+                );
               } catch (playError) {
                 console.error("❌ Error playing remote video:", playError);
                 // Retry after a short delay
@@ -467,26 +470,29 @@ const PaymentModal = ({
         const newState = !videoTrack.enabled;
         videoTrack.setEnabled(newState);
         console.log(`📹 Video ${newState ? "enabled" : "disabled"}`);
-        
+
         // If enabling video, ensure it's properly published and displayed
         if (newState && agoraClient) {
-          agoraClient.publish([videoTrack]).then(() => {
-            console.log("✅ Video track republished");
-            // Also ensure local video is displayed
-            setTimeout(() => {
-              if (localVideoContainerRef.current) {
-                try {
-                  localVideoContainerRef.current.innerHTML = "";
-                  videoTrack.play(localVideoContainerRef.current);
-                  console.log("✅ Local video re-displayed after toggle");
-                } catch (error) {
-                  console.error("❌ Error re-displaying local video:", error);
+          agoraClient
+            .publish([videoTrack])
+            .then(() => {
+              console.log("✅ Video track republished");
+              // Also ensure local video is displayed
+              setTimeout(() => {
+                if (localVideoContainerRef.current) {
+                  try {
+                    localVideoContainerRef.current.innerHTML = "";
+                    videoTrack.play(localVideoContainerRef.current);
+                    console.log("✅ Local video re-displayed after toggle");
+                  } catch (error) {
+                    console.error("❌ Error re-displaying local video:", error);
+                  }
                 }
-              }
-            }, 100);
-          }).catch((error) => {
-            console.error("❌ Failed to republish video:", error);
-          });
+              }, 100);
+            })
+            .catch((error) => {
+              console.error("❌ Failed to republish video:", error);
+            });
         }
       }
     }
@@ -510,7 +516,7 @@ const PaymentModal = ({
   // Force refresh video display
   const forceRefreshVideo = () => {
     console.log("🔄 Force refreshing video display...");
-    
+
     // Refresh local video
     if (localTracks.length > 0) {
       const videoTrack = localTracks.find(
@@ -522,7 +528,7 @@ const PaymentModal = ({
         console.log("✅ Local video refreshed");
       }
     }
-    
+
     // Refresh remote video
     if (Object.keys(remoteUsers).length > 0) {
       Object.values(remoteUsers).forEach((user) => {
@@ -556,7 +562,7 @@ const PaymentModal = ({
 
     try {
       const verifyRes = await fetch(
-        "http://localhost:4000/lawapi/common/paymentverify",
+        "https://api.lawyers10on10.com/lawapi/common/paymentverify",
         {
           method: "POST",
           headers: {
@@ -709,7 +715,7 @@ const PaymentModal = ({
 
     try {
       const orderRes = await fetch(
-        "http://localhost:4000/lawapi/common/createorder",
+        "https://api.lawyers10on10.com/lawapi/common/createorder",
         {
           method: "POST",
           headers: {
@@ -794,8 +800,8 @@ const PaymentModal = ({
         <Modal.Body className="call-body p-0">
           <div className="video-call-container">
             {/* Remote video container */}
-            <div 
-              id="remote-video-container" 
+            <div
+              id="remote-video-container"
               className="remote-video-container"
               ref={remoteVideoContainerRef}
             >
@@ -820,15 +826,15 @@ const PaymentModal = ({
 
             {/* Local video preview */}
             <div className="local-video-container" aria-label="Local Preview">
-              <div 
-                id="local-video" 
-                className="local-video-preview" 
+              <div
+                id="local-video"
+                className="local-video-preview"
                 ref={localVideoContainerRef}
                 style={{
                   width: "100%",
                   height: "100%",
                   backgroundColor: "#000",
-                  borderRadius: "8px"
+                  borderRadius: "8px",
                 }}
               ></div>
             </div>
